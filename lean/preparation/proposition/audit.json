@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原文右闭上界 a≤m+L 与开端点写法 a<m+L+1 对整数等价，左端 m 在两种写法下均排除。n 为正时 L=0 不可行。",
+      "clause": "matching",
+      "conclusion": "一个匹配见证为每个除数提供一个开区间内的倍数，并使任意两个不同除数对应的选取值不同。这就是双语题面所要求的共同匹配。",
+      "definitions": "Fin n 的取值从零到 n−1，索引加一对应除数一到 n。Function.Injective 令不同索引的像互异，三个合取分别约束下界、上界和整除。",
+      "dependencies": "此条使用 Mathlib 的自然数整除、有限索引和函数单射。固定 Formal Conjectures 文件第 43 至 46 行给出同样的匹配定义。",
+      "hypotheses": "起点和长度取自然数。由于 m 非负且 m<a i，原文允许选择的区间内整数已经为正，以自然数作为函数值域保留全部选择。",
+      "nonvacuity": "可取第 k 项为 k 乘以 m+1。每项大于 m，且 k 不同时乘积不同。取严格大于最大乘积与起点之差的长度即可。",
+      "quantifiers": "给定 n、m、L 先存在一个贯穿全部索引的函数 a，随后要求每个 i 同时满足成员条件。互异在这一共同的函数上判定。",
+      "scope_and_credit": "区间匹配来自 Erdős 与 Pomerance 原刊第 147 页。右端改用开区间的约定亦见固定 Formal Conjectures 声明的辅助定义。 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为正时可行开区间长度至少为二。n 为零时空匹配的最小长度为零，最终性允许把 N 提高到至少一。",
+      "clause": "minimum",
+      "conclusion": "由可行性、全体候选支配关系和自然数序的反对称性，L 为可行开区间的唯一最小长度。两个见证可分别代入最坏起点和对角起点。",
+      "definitions": "isMinimal 将一个长度的匹配存在性和它在所有可行长度中的下界合取。这个关系刻画唯一的 f(n,m) 值。",
+      "dependencies": "最小性依赖本文件的 hasMatching 和自然数序。固定 Formal Conjectures 文件第 49 至 51 行也用可行性和普遍最小关系刻画它。",
+      "hypotheses": "被比较的 L 与 L′ 必须用于同一个 n 和同一个 m。正 n 时空长度不可行，所以在自然数上取最小值等价于在正整数上取最小值。",
+      "nonvacuity": "k(m+1) 的构造为每个 n 和 m 提供一个可行长度，自然数良序保证可行集合的最小元实际取得。",
+      "quantifiers": "对每一对固定的 n 和 m，Lean 要求 L 自身可行，并对每个候选自然数 L′ 检查可行时 L≤L′。",
+      "scope_and_credit": "原刊第 147 页定义右闭最短长度。严格上界使开区间的可行长度集合成为右闭可行长度集合整体加一，最小值也恰好加一。 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零起点的值在正起点 P 复现，所以原刊仅用正起点时最大值相同。n=0 时空匹配使全部起点长度都为零。",
+      "clause": "maximum",
+      "conclusion": "每个 n 只产生有限多个最小长度值，故有实际最大值。某个 m 达到差值下界当且仅当用最大最小长度也达到该下界。",
+      "definitions": "周期 P 是一到 n 的最小公倍数。起点和全部匹配值同加 P 保持互异、整除和区间条件，反向平移也保持这些条件。",
+      "dependencies": "Lean 直接量化 m 及其最短长度。把该见证还原为原稿中的最大值需要最短长度存在和周期有限化这两个数学事实。",
+      "hypotheses": "P 为正且每个除数均整除 P。逆向平移时，起点 m+P 的所有被选倍数大于 m+P，减 P 后仍是区间中的正整数。",
+      "nonvacuity": "周期内有可用起点，各起点的最短长度已由良序保证。有限非空的值域有最大元素，因而可为每个 n 提供取最大值的见证。",
+      "quantifiers": "对每个给定的正 n，把所有非负 m 按固定周期分组。Lean 在 n 和门槛之后取一个 m，该存在见证可以选择达到有限最大值的起点。",
+      "scope_and_credit": "原刊第 147 页指出长度仅依赖起点对最小公倍数的剩余类。双语假设中的周期说明支撑第 ii 问的最大值写法。 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B 为零时可直接选 m=n，两个最小长度相同。正整数门槛对任意实界共尾，因此足以判定实数意义下趋于正无穷。",
+      "clause": "eventual",
+      "conclusion": "量词刻画整个差值序列趋于正无穷。式（21）证明单一门槛在无穷多个输入可达，原问要求每个门槛最终一直可达。",
+      "definitions": "自然数的 atTop 最终性可展开为存在阈值后对每个输入成立。固定 Lean 文件第 67 行的最终性在本站目标中用显式 N 表达。",
+      "dependencies": "展开最终性只用自然数序。固定 Formal Conjectures 声明含 sorry，提供量词对照。van Doorn 定理 1 的书面结论提供数学证明方向。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/711.lean#L67",
+      "hypotheses": "阈值可提高到至少一以落在原刊的正输入范围。应对任意给定的正 B 都有一个阈值，且同一阈值须覆盖其后全部输入。",
+      "nonvacuity": "对每个自然数 N 都有 n=N 及任意更大的 n，蕴涵的前件在整个尾部成立。该尾部的匹配最小值均存在。",
+      "quantifiers": "顺序为每个门槛 B、存在只由 B 选定的 N、所有 n≥N、存在 m 和两种长度。n 每变化一次可以重新选择起点。",
+      "scope_and_credit": "式（21）前的猜想来自两位原作者。van Doorn 定理 1 的下界对所有充分大的 n 同时适用，且下界本身趋于无穷，回答完整第 ii 问。 https://arxiv.org/html/2601.16972v1#ThmErdPom1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 m=n 时两长度相等，零门槛总能达到。两种区间约定对两个最小长度均加一，普通差与自然数截断差都保持相同。",
+      "clause": "gap",
+      "conclusion": "公开书面结果支持证明 wishpool_target_prop。若否证它，则须有固定正门槛，使任意远的尾部都有某个 n 对所有起点达不到该门槛。",
+      "definitions": "Lm 和 Ln 分别是开区间的 f(n,m) 与 f(n,n)。Lean 的自然数减法在负差时截为零，正门槛比较与通常整数差的比较等价。",
+      "dependencies": "定理 1 的严格下界经两端加一抵消，给出冻结目标所需的正门槛。站内 proved 须由同一冻结目标的正式证明 CI 与验收回执产生。 https://arxiv.org/html/2601.16972v1#ThmErdPom1",
+      "hypotheses": "对正 B，若 B≤Lm−Ln 则 Lm 必大于 Ln，故此时截断不生效。取最大最小长度时可比较对角起点，最大差值自然非负。",
+      "nonvacuity": "两个最小长度都有且唯一，不能用任意较大可行长度来抬高 Lm。周期性使最大差值的见证可以实际选到。",
+      "quantifiers": "对每个已进入尾部的 n，两个长度必须同时是同一 n 下对应起点的最小值。Ln 的起点固定取 n，m 是另一个可选起点。",
+      "scope_and_credit": "书面证明以 van Doorn 的 arXiv 2601.16972v1 定理 1 及第 2 节署名，固定版本标明 arXiv 永久非独占许可。Apache 2.0 下的固定 Lean 声明提供命题表述，第 70 行仍为占位。 https://arxiv.org/html/2601.16972v1#ThmErdPom1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/711.lean#L67",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7876165d5153dba677274d2bef51df8858e7f469930e99098ff584695d8fee2",
+  "repository": "lean4human/L4H-20261214-041417-FF93-Erdos711DivergingGapForDistinctMultiples",
+  "reviewer_operation": "site-review-7HeGZPm8BCujjCf-Zv2Ki1lmVdQPsq77-LmeAoF6NjE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标为 revision 3。已核对同一提交回读的原稿和 Lean 文件，目标字节的 SHA-256 命中冻结摘要。原刊第 147 页定义右闭长度及周期，第 160 页明确提出差值趋于无穷，第 161 页的已证范围是充分大素数处至少一。开区间改写把每个最短长度都加一，差值精确抵消。用周期和良序核实两种最小长度及最大值存在。对每个正门槛，Lean 的存在见证与原刊最大差值下界互相推出。对角见证补足零门槛。管理引文以 original-conjecture 记录原刊、两位作者和可核实出处年份 1980，以背景引文保存定义及 Bloom 第 ii 问索引，以 written-proof 引用 van Doorn 的定理 1 和第 2 节，登记 open-question、conjecture、research-paper、number-theory 和 erdos-problems 均对应其用途。van Doorn 用引理 2 的匹配构造及引理 3 的对角界推出对所有充分大 n 的定量差值界。第 i 问要求上界，式（21）及第 161 页的无界说法各有较弱的量词。 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=14 https://arxiv.org/html/2601.16972v1#ThmErdPom1",
+  "source_digest": "a8f92e56bdaeb93f3e19d9f117b9ca6aa9e3dd6e835c7f481eb9681aafcc844d",
+  "target_id": "proposition"
+}
