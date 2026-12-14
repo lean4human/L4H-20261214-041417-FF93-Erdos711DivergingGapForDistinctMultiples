@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-041417-FF93-Erdos711DivergingGapForDistinctMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8f61e8ab27eb549f4d149d08dcb67010f03f7e056aadaef2c9f35e1a7b7092fc",
+      "source": {
+        "revision": "761c6a946ddd36f97fa8609f4edda2b5b9237106",
+        "path": "README.md",
+        "sha256": "363f63c630b780b593d9f4b8984b2a31434ad4083462824913512cc10331f118",
+        "authors": [
+          "Paul Erdős",
+          "Carl Pomerance"
+        ],
+        "locator": "Printed page 160, conjecture immediately before equation (21).",
+        "prior_credit": "Paul Erdős and Carl Pomerance posed the divergence conjecture and proved a gap of at least one for infinitely many inputs. Wouter van Doorn proved a stronger quantitative lower bound in Theorem 1 of his 2026 paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that the difference between the largest minimum length over all starts and the minimum length for the start $m=n$ diverges to positive infinity as $n\\to\\infty$.\n$$\\max_{m\\ge 0} f(n,m)-f(n,n)\\longrightarrow+\\infty.$$\nThat is, for every positive integer $B$ and every sufficiently large $n$, some starting point $m$ satisfies $f(n,m)-f(n,n)\\ge B$.",
+          "title": "Erdős Problem 711 (ii) on divergence of the gap between worst-case and diagonal interval lengths",
+          "value": "The formal target fixes the two minimal lengths and requires the gap threshold for every sufficiently large input."
+        },
+        "zh": {
+          "statement": "把各起点所需的最短区间长度取最大值。证明当 $n\\to\\infty$ 时，这个最大值与起点 $m=n$ 所需的最短区间长度之差趋于正无穷。\n$$\\max_{m\\ge 0} f(n,m)-f(n,n)\\longrightarrow+\\infty.$$\n也就是说，对每个正整数 $B$，当 $n$ 充分大时，总有某个起点 $m$ 使 $f(n,m)-f(n,n)\\ge B$。",
+          "title": "Erdős 第 711 题（ii） 匹配互异倍数时最坏起点与对角起点的区间长度之差",
+          "value": "形式化目标固定了两种最短区间长度，并要求差值的门槛对每个充分大的输入成立。"
+        }
+      }
+    }
+  }
 }
