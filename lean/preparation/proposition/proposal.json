@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "开区间 $(m,m+L)$ 中须有两两不同的整数 $a_1,\\ldots,a_n$，且对每个 $1\\le k\\le n$ 都有 $k\\mid a_k$。",
+      "id": "matching",
+      "lean_fragment": "∃ a : Fin n → ℕ,\n    Function.Injective a ∧\n      ∀ i : Fin n, m < a i ∧ a i < m + L ∧ (i.val + 1) ∣ a i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f(n,m)$ to be the least positive integer $L$ for which the open interval $(m,m+L)$ contains pairwise distinct integers $a_1,\\ldots,a_n$ with $k\\mid a_k$ for every $1\\le k\\le n$.",
+      "id": "minimum",
+      "lean_fragment": "let isMinimal : ℕ → ℕ → ℕ → Prop := fun n m L =>\n  hasMatching n m L ∧ ∀ L' : ℕ, hasMatching n m L' → L ≤ L'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For fixed $n$, the value is periodic in $m$ with period $\\operatorname{lcm}(1,\\ldots,n)$, so the maximum over $m$ exists.",
+      "id": "maximum",
+      "lean_fragment": "∃ m Lm Ln : ℕ, isMinimal n m Lm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "也就是说，对每个正整数 $B$，当 $n$ 充分大时，总有某个起点 $m$ 使 $f(n,m)-f(n,n)\\ge B$。",
+      "id": "eventual",
+      "lean_fragment": "∀ B : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∃ m Lm Ln : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\max_{m\\ge 0} f(n,m)-f(n,n)\\longrightarrow+\\infty.$$",
+      "id": "gap",
+      "lean_fragment": "isMinimal n m Lm ∧ isMinimal n n Ln ∧ B ≤ Lm - Ln",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f349ffa7b2c4ad580ec64bb26411c818c5b5299",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines both minimum lengths through injective assignments of multiples and gives the order of the gap threshold, the cutoff and the choice of starting point.",
+      "credit": "Paul Erdős and Carl Pomerance posed the conjecture in 1980 and proved that the gap is at least one for infinitely many inputs. Wouter van Doorn answered the conjecture affirmatively in 2026 with a quantitative lower bound for every sufficiently large input.",
+      "motivation": "This problem asks how much longer an interval may need to be when its starting point is chosen to make matching hard, compared with starting at the number of divisors to be matched.",
+      "statement": "Prove that the difference between the largest minimum length over all starts and the minimum length for the start $m=n$ diverges to positive infinity as $n\\to\\infty$.\n$$\\max_{m\\ge 0} f(n,m)-f(n,n)\\longrightarrow+\\infty.$$\nThat is, for every positive integer $B$ and every sufficiently large $n$, some starting point $m$ satisfies $f(n,m)-f(n,n)\\ge B$.",
+      "title": "Erdős Problem 711 (ii) on divergence of the gap between worst-case and diagonal interval lengths"
+    },
+    "zh": {
+      "contribution": "Lean 命题用互异倍数的匹配条件定义两个最短长度，并明确差值门槛、输入下界与起点选择三者的量词顺序。",
+      "credit": "Paul Erdős 与 Carl Pomerance 于 1980 年提出猜想，并证明有无穷多个输入的差值至少为一。Wouter van Doorn 于 2026 年给出肯定解答，对每个充分大的输入证明了定量下界。",
+      "motivation": "这道题比较最难匹配的起点与对角起点，问两处所需的最短区间长度会相差多远。对角起点等于待匹配的除数个数。",
+      "statement": "把各起点所需的最短区间长度取最大值。证明当 $n\\to\\infty$ 时，这个最大值与起点 $m=n$ 所需的最短区间长度之差趋于正无穷。\n$$\\max_{m\\ge 0} f(n,m)-f(n,n)\\longrightarrow+\\infty.$$\n也就是说，对每个正整数 $B$，当 $n$ 充分大时，总有某个起点 $m$ 使 $f(n,m)-f(n,n)\\ge B$。",
+      "title": "Erdős 第 711 题（ii） 匹配互异倍数时最坏起点与对角起点的区间长度之差"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-041417-FF93-Erdos711DivergingGapForDistinctMultiples",
+  "review_scope": {
+    "boundary_cases": "对于 n=0，空匹配使最小长度为零。可增加最终性阈值排除这个输入。对于 B=0，可以取对角起点以及其实际最小长度。对于 m=0，可以平移一个公倍数周期取到相同的正起点值。",
+    "correspondence": {
+      "conclusion": "每个正整数门槛都能由每个充分大的 n 的最大差值达到。固定 n 后的起点可以随 n 和门槛选择。比较项固定采用同一个 n 并取 m=n 的最短长度。",
+      "correspondence": "两语题名都标识第 711 题第 ii 问与所比较的两个起点。两语题面和假设与冻结稿、同版管理回读一致。指定 KaTeX 0.19.1 成功渲染英文题面七处、假设十二处，中文题面七处、假设十三处。另以固定声明的自然数 atTop 最终性核对显式阈值。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/711.lean#L67",
+      "definitions": "原刊第 1 节令右闭区间 (m,m+L] 的最短长度为 f(n,m)。冻结稿使用开区间，整数上界少一个端点，所以两个最短长度各加一。左端仍严格排除。 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=1",
+      "hypotheses": "输入 n 在原刊为正整数，起点 m 在原刊为正整数。冻结命题的自然数输入通过提高起算阈值容纳 n 的写法，周期平移把新增起点零的值复制到正起点。匹配的每个成员都必须互异并满足对应的整除条件。",
+      "reviewer": "site-review-7HeGZPm8BCujjCf-Zv2Ki1lmVdQPsq77-LmeAoF6NjE",
+      "scope": "第 ii 问要求最终超过每个固定门槛。van Doorn 的定理 1 对全部充分大的 n 给出零点三六乘 n 乘对数 n 除以二重对数 n 的严格下界，覆盖第 ii 问。第 i 问单独要求最大最短长度的渐近统一上界。 https://arxiv.org/html/2601.16972v1#ThmErdPom1",
+      "source_statement": "Paul Erdős 与 Carl Pomerance 的 1980 年期刊原文第 6 节印本第 160 页在式（21）前写道“In fact we conjecture”，接着显示 maxₘ f(n,m) − f(n,n) → ∞。该页和第 161 页对无穷多个 n 证明差值至少为一。 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=14"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。固定的 Formal Conjectures 第 67 至 70 行以 sorry 占位，文件头登记 Apache 2.0。书面证明以 arXiv:2601.16972v1 引用，该版页眉登记 arXiv 永久非独占分发许可。本站成立状态仍以同一目标的题仓证明 CI 和正式回执为准。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/711.lean#L67 https://arxiv.org/html/2601.16972v1#ThmErdPom1",
+    "domains": "Lean 的 ℕ 包含零。n 至少为一时，非负起点右侧的整数均为正，长度零也无法安放首个成员。Fin n 中每个索引加一恰好遍历从一到 n 的所有除数。",
+    "nonvacuity": "取 a_k=k(m+1) 就能构造足够长区间内的匹配，自然数良序给出唯一最短长度。连续整数起点的周期把所有值缩到非空有限剩余类，因此最大值实际取得。",
+    "preparer": "site-publication-1f349ffa7b2c4ad580ec64bb26411c818c5b5299",
+    "reviewer": "site-review-7HeGZPm8BCujjCf-Zv2Ki1lmVdQPsq77-LmeAoF6NjE",
+    "source_sha256": "a8f92e56bdaeb93f3e19d9f117b9ca6aa9e3dd6e835c7f481eb9681aafcc844d",
+    "target_digest": "8f61e8ab27eb549f4d149d08dcb67010f03f7e056aadaef2c9f35e1a7b7092fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Carl Pomerance"
+    ],
+    "locator": "Printed page 160, conjecture immediately before equation (21).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Carl Pomerance posed the divergence conjecture and proved a gap of at least one for infinitely many inputs. Wouter van Doorn proved a stronger quantitative lower bound in Theorem 1 of his 2026 paper.",
+    "revision": "1f349ffa7b2c4ad580ec64bb26411c818c5b5299",
+    "sha256": "a8f92e56bdaeb93f3e19d9f117b9ca6aa9e3dd6e835c7f481eb9681aafcc844d"
+  },
+  "source_digest": "a8f92e56bdaeb93f3e19d9f117b9ca6aa9e3dd6e835c7f481eb9681aafcc844d",
+  "sources": {
+    "README.md": {
+      "sha256": "a8f92e56bdaeb93f3e19d9f117b9ca6aa9e3dd6e835c7f481eb9681aafcc844d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet hasMatching : ℕ → ℕ → ℕ → Prop := fun n m L =>\n  ∃ a : Fin n → ℕ,\n    Function.Injective a ∧\n      ∀ i : Fin n, m < a i ∧ a i < m + L ∧ (i.val + 1) ∣ a i\nlet isMinimal : ℕ → ℕ → ℕ → Prop := fun n m L =>\n  hasMatching n m L ∧ ∀ L' : ℕ, hasMatching n m L' → L ≤ L'\n∀ B : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∃ m Lm Ln : ℕ, isMinimal n m Lm ∧ isMinimal n n Ln ∧ B ≤ Lm - Ln\n)\n",
+    "state": "preparing",
+    "target_digest": "8f61e8ab27eb549f4d149d08dcb67010f03f7e056aadaef2c9f35e1a7b7092fc"
+  },
+  "target_id": "proposition"
+}
